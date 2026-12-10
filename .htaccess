@@ -1,0 +1,12 @@
+Options -Indexes
+
+<Files "config.php">
+  Require all denied
+</Files>
+
+<FilesMatch "\.(sql|json|md|txt)$">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteRule ^(data|database|inc|scripts)/ - [F,L]

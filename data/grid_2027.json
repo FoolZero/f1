@@ -1,0 +1,213 @@
+{
+  "teams": [
+    {
+      "external_key": "mercedes",
+      "name": "Mercedes",
+      "engine": "Mercedes",
+      "drivers": [
+        {
+          "external_key": "kimi-antonelli",
+          "name": "Kimi Antonelli",
+          "number": 12,
+          "nationality": "Italië"
+        },
+        {
+          "external_key": "george-russell",
+          "name": "George Russell",
+          "number": 63,
+          "nationality": "Groot-Brittannië"
+        }
+      ]
+    },
+    {
+      "external_key": "ferrari",
+      "name": "Ferrari",
+      "engine": "Ferrari",
+      "drivers": [
+        {
+          "external_key": "charles-leclerc",
+          "name": "Charles Leclerc",
+          "number": 16,
+          "nationality": "Monaco"
+        },
+        {
+          "external_key": "lewis-hamilton",
+          "name": "Lewis Hamilton",
+          "number": 44,
+          "nationality": "Groot-Brittannië"
+        }
+      ]
+    },
+    {
+      "external_key": "red-bull",
+      "name": "Red Bull Racing",
+      "engine": "Red Bull Ford Powertrains",
+      "drivers": [
+        {
+          "external_key": "max-verstappen",
+          "name": "Max Verstappen",
+          "number": 3,
+          "nationality": "Nederland"
+        },
+        {
+          "external_key": "isack-hadjar",
+          "name": "Isack Hadjar",
+          "number": 6,
+          "nationality": "Frankrijk"
+        }
+      ]
+    },
+    {
+      "external_key": "mclaren",
+      "name": "McLaren",
+      "engine": "Mercedes",
+      "drivers": [
+        {
+          "external_key": "lando-norris",
+          "name": "Lando Norris",
+          "number": 4,
+          "nationality": "Groot-Brittannië"
+        },
+        {
+          "external_key": "oscar-piastri",
+          "name": "Oscar Piastri",
+          "number": 81,
+          "nationality": "Australië"
+        }
+      ]
+    },
+    {
+      "external_key": "racing-bulls",
+      "name": "Racing Bulls",
+      "engine": "Red Bull Ford Powertrains",
+      "drivers": [
+        {
+          "external_key": "liam-lawson",
+          "name": "Liam Lawson",
+          "number": 30,
+          "nationality": "Nieuw-Zeeland"
+        },
+        {
+          "external_key": "arvid-lindblad",
+          "name": "Arvid Lindblad",
+          "number": 41,
+          "nationality": "Groot-Brittannië"
+        }
+      ]
+    },
+    {
+      "external_key": "alpine",
+      "name": "Alpine",
+      "engine": "Mercedes",
+      "drivers": [
+        {
+          "external_key": "pierre-gasly",
+          "name": "Pierre Gasly",
+          "number": 10,
+          "nationality": "Frankrijk"
+        },
+        {
+          "external_key": "franco-colapinto",
+          "name": "Franco Colapinto",
+          "number": 43,
+          "nationality": "Argentinië"
+        }
+      ]
+    },
+    {
+      "external_key": "haas",
+      "name": "Haas F1 Team",
+      "engine": "Ferrari",
+      "drivers": [
+        {
+          "external_key": "oliver-bearman",
+          "name": "Oliver Bearman",
+          "number": 87,
+          "nationality": "Groot-Brittannië"
+        },
+        {
+          "external_key": "rafael-camara",
+          "name": "Rafael Câmara",
+          "number": 51,
+          "nationality": "Brazilië"
+        }
+      ]
+    },
+    {
+      "external_key": "audi",
+      "name": "Audi",
+      "engine": "Audi",
+      "drivers": [
+        {
+          "external_key": "nico-hulkenberg",
+          "name": "Nico Hülkenberg",
+          "number": 27,
+          "nationality": "Duitsland"
+        },
+        {
+          "external_key": "gabriel-bortoleto",
+          "name": "Gabriel Bortoleto",
+          "number": 5,
+          "nationality": "Brazilië"
+        }
+      ]
+    },
+    {
+      "external_key": "williams",
+      "name": "Williams",
+      "engine": "Mercedes",
+      "drivers": [
+        {
+          "external_key": "carlos-sainz",
+          "name": "Carlos Sainz",
+          "number": 55,
+          "nationality": "Spanje"
+        },
+        {
+          "external_key": "alexander-albon",
+          "name": "Alexander Albon",
+          "number": 23,
+          "nationality": "Thailand"
+        }
+      ]
+    },
+    {
+      "external_key": "aston-martin",
+      "name": "Aston Martin",
+      "engine": "Honda",
+      "drivers": [
+        {
+          "external_key": "fernando-alonso",
+          "name": "Fernando Alonso",
+          "number": 14,
+          "nationality": "Spanje"
+        },
+        {
+          "external_key": "lance-stroll",
+          "name": "Lance Stroll",
+          "number": 18,
+          "nationality": "Canada"
+        }
+      ]
+    },
+    {
+      "external_key": "cadillac",
+      "name": "Cadillac",
+      "engine": "Ferrari",
+      "drivers": [
+        {
+          "external_key": "sergio-perez",
+          "name": "Sergio Pérez",
+          "number": 11,
+          "nationality": "Mexico"
+        },
+        {
+          "external_key": "valtteri-bottas",
+          "name": "Valtteri Bottas",
+          "number": 77,
+          "nationality": "Finland"
+        }
+      ]
+    }
+  ]
+}
