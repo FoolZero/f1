@@ -2,9 +2,9 @@
 SET NAMES utf8mb4;
 
 ALTER TABLE users
- ADD COLUMN IF NOT EXISTS email_verified_at DATETIME NULL AFTER is_enabled,
+ ADD COLUMN IF NOT EXISTS email_verified_at DATETIME NULL AFTER updated_at,
  ADD COLUMN IF NOT EXISTS activated_at DATETIME NULL AFTER email_verified_at,
- ADD COLUMN IF NOT EXISTS force_password_change TINYINT(1) NOT NULL DEFAULT 0 AFTER avatar_path,
+ ADD COLUMN IF NOT EXISTS force_password_change TINYINT(1) NOT NULL DEFAULT 0 AFTER avatar_filename,
  MODIFY COLUMN password_hash VARCHAR(255) NULL;
 
 CREATE TABLE IF NOT EXISTS account_tokens (
@@ -33,6 +33,6 @@ CREATE TABLE IF NOT EXISTS email_log (
  INDEX idx_v7_email_created (created_at), INDEX idx_v7_email_status (status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-ALTER TABLE participant_scores MODIFY COLUMN session_type ENUM('sprint_qualifying','sprint_race','qualifying','race','sprint_race_teams','race_teams') NOT NULL;
+ALTER TABLE scores MODIFY COLUMN session_type ENUM('sprint_qualifying','sprint_race','qualifying','race','sprint_race_teams','race_teams') NOT NULL;
 
 UPDATE users SET email_verified_at=COALESCE(email_verified_at,created_at),activated_at=COALESCE(activated_at,created_at) WHERE password_hash IS NOT NULL;
