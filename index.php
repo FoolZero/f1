@@ -1,10 +1,9 @@
-<?php
-require __DIR__.'/bootstrap.php';
-$pageTitle='Racekalender'; $races=$pdo->query('SELECT * FROM races WHERE season=2027 ORDER BY round')->fetchAll(); $user=currentUser();
-require __DIR__.'/inc/header.php'; ?>
-<section class="hero"><div><span class="eyebrow">SEIZOEN 2027</span><h1>24 races. Tien Sprints.<br>Jouw voorspelling.</h1><p>Voorspel de top drie, verdien punten en strijd met andere deelnemers.</p></div><div class="stat"><strong>24</strong> Grands Prix<br><strong>10</strong> Sprintweekenden</div></section>
-<div class="toolbar"><input id="raceSearch" placeholder="Zoek race, land of circuit"><label><input type="checkbox" id="sprintOnly"> Alleen Sprint</label></div>
-<div class="race-grid" id="raceGrid"><?php foreach($races as $r): $locked=new DateTimeImmutable('now')>=new DateTimeImmutable($r['prediction_deadline']); ?>
-<article class="race-card" data-search="<?=e(strtolower($r['name'].' '.$r['country'].' '.$r['circuit']))?>" data-sprint="<?=$r['has_sprint']?>"><div class="round">RONDE <?=e((string)$r['round'])?> <?php if($r['has_sprint']):?><span>SPRINT</span><?php endif;?></div><h2><?=e($r['name'])?></h2><p><?=e($r['circuit'])?> · <?=e($r['country'])?></p><div class="date"><?=e(date('d M',strtotime($r['weekend_start'])))?> — <?=e(date('d M Y',strtotime($r['weekend_end'])))?></div><div class="times">Race <?=e(date('H:i',strtotime($r['race_time_local'])))?> lokaal</div>
-<?php if($user):?><a class="button <?=$locked?'secondary':''?>" href="predictions.php?race=<?=$r['id']?>"><?=$locked?'Bekijk voorspelling':'Voorspel nu'?></a><?php else:?><a class="button" href="login.php">Log in om te voorspellen</a><?php endif;?></article><?php endforeach;?></div>
-<?php require __DIR__.'/inc/footer.php'; ?>
+<?php require __DIR__ . '/app/bootstrap.php';
+$stmt = $pdo->query("SELECT r.*, c.name circuit_name FROM races r LEFT JOIN circuits c ON c.id=r.circuit_id WHERE r.season=2027 ORDER BY r.weekend_start, r.round_number");
+$races = $stmt->fetchAll();
+$nextId = null; foreach($races as $r){ if($r['weekend_start'] >= date('Y-m-d')) { $nextId=(int)$r['id']; break; }}
+render_header('Racekalender 2027','calendar'); ?>
+<section class="hero"><div><span class="pill red">SEIZOEN 2027</span><h2>Voorspel. Beleef. Win.</h2><p>Bekijk de raceweekenden, leg je voorspellingen vast en volg de ranglijst.</p></div><div class="hero-stat"><strong><?=count($races)?></strong><span>raceweekenden</span></div></section>
+<div class="toolbar"><input id="race-search" type="search" placeholder="Zoek race of circuit…"><select id="race-filter"><option value="all">Alle weekenden</option><option value="sprint">Alleen Sprint</option></select></div>
+<?php if(!$races): ?><div class="empty"><h2>Nog geen kalenderdata</h2><p>Een administrator kan de externe gegevens initialiseren via Beheer → Externe data.</p></div><?php else: ?><section class="race-grid" id="race-grid"><?php foreach($races as $r): ?><article class="race-card <?=$nextId===(int)$r['id']?'next':''?>" data-search="<?=h(mb_strtolower($r['name'].' '.$r['country'].' '.($r['circuit_name']??'')))?>" data-sprint="<?=$r['has_sprint']?'1':'0'?>"><div class="race-top"><span class="round">R<?=h((string)$r['round_number'])?></span><?php if($r['has_sprint']): ?><span class="pill sprint">SPRINT</span><?php endif; ?><?php if($nextId===(int)$r['id']): ?><span class="pill next-pill">VOLGENDE</span><?php endif; ?></div><h2><?=h($r['name'])?></h2><p class="muted"><?=h($r['country'])?> · <?=h($r['circuit_name']??'Circuit nog niet bekend')?></p><div class="race-date"><strong><?=h((new DateTime($r['weekend_start']))->format('d'))?>–<?=h((new DateTime($r['weekend_end']))->format('d M'))?></strong><span><?=h((new DateTime($r['weekend_start']))->format('Y'))?></span></div><?php if(current_user()): ?><a class="card-link" href="<?=h(app_url('predictions.php?race='.(int)$r['id']))?>">Voorspelling openen →</a><?php endif; ?></article><?php endforeach; ?></section><?php endif; ?>
+<?php render_footer(); ?>

@@ -1,4 +1,14 @@
-<?php
-require __DIR__.'/bootstrap.php'; if(currentUser())redirect('index.php');
-if($_SERVER['REQUEST_METHOD']==='POST'){verifyCsrf();$login=trim($_POST['login']??'');$s=$pdo->prepare('SELECT * FROM users WHERE username=? OR email=?');$s->execute([$login,$login]);$u=$s->fetch();$password=(string)($_POST['password']??'');$valid=$u&&(password_verify($password,$u['password_hash'])||($u['username']==='admin'&&(int)$u['must_change_password']===1&&hash_equals('admin',$password)));if($u&&$u['is_active']&&$valid){session_regenerate_id(true);$_SESSION['user_id']=$u['id'];redirect('index.php');}flash('error','Onjuiste inloggegevens of het account is uitgeschakeld.');}
-$pageTitle='Inloggen';require __DIR__.'/inc/header.php';?><section class="auth card"><h1>Inloggen</h1><form method="post"><input type="hidden" name="csrf" value="<?=csrfToken()?>"><label>Gebruikersnaam of e-mail<input name="login" required autocomplete="username"></label><label>Wachtwoord<input type="password" name="password" required autocomplete="current-password"></label><button>Inloggen</button></form><p>Nog geen account? <a href="register.php">Registreren</a></p></section><?php require __DIR__.'/inc/footer.php';?>
+<?php require __DIR__ . '/app/bootstrap.php';
+if(current_user()) redirect('index.php');
+$error='';
+if(is_post()){
+ verify_csrf(); $login=trim((string)($_POST['login']??'')); $password=(string)($_POST['password']??'');
+ $stmt=$pdo->prepare('SELECT * FROM users WHERE username=? OR email=? LIMIT 1'); $stmt->execute([$login,normalize_email($login)]); $u=$stmt->fetch();
+ if(!$u || !verify_and_upgrade_password($u,$password)){ usleep(250000); $error='Onjuiste gebruikersnaam/e-mail of wachtwoord.'; }
+ elseif(!(bool)$u['is_enabled']) $error='Dit account is uitgeschakeld. Neem contact op met een administrator.';
+ elseif(empty($u['password_hash'])) $error='Dit account is nog niet bevestigd. Gebruik de link uit de uitnodigingsmail.';
+ else { login_user((int)$u['id']); $pdo->prepare('UPDATE users SET last_login_at=NOW() WHERE id=?')->execute([$u['id']]); redirect('index.php'); }
+}
+render_header('Inloggen'); ?>
+<div class="auth-card"><form method="post" class="stack"><?=csrf_field()?><?php if($error):?><div class="alert danger"><?=h($error)?></div><?php endif;?><label>Gebruikersnaam of e-mailadres<input name="login" autocomplete="username" required autofocus></label><label>Wachtwoord<input type="password" name="password" autocomplete="current-password" required></label><button class="btn" type="submit">Inloggen</button><a class="text-link" href="<?=h(app_url('forgot-password.php'))?>">Wachtwoord vergeten?</a></form><p class="auth-note">Nieuwe accounts worden door een administrator aangemaakt. Je ontvangt daarna een bevestigingsmail van <b>info@baan8.nl</b>.</p></div>
+<?php render_footer(); ?>

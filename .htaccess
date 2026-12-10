@@ -1,12 +1,10 @@
 Options -Indexes
-
-<Files "config.php">
-  Require all denied
-</Files>
-
-<FilesMatch "\.(sql|json|md|txt)$">
+<FilesMatch "^(\.env|\.env\.example|README\.md)$">
   Require all denied
 </FilesMatch>
-
-RewriteEngine On
-RewriteRule ^(data|database|inc|scripts)/ - [F,L]
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
